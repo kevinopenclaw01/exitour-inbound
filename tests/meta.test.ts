@@ -4,7 +4,7 @@ import { legalDocs, legalMissing, legalPublished, publishedLegalDocs } from "@/c
 import { pages, type PageKey } from "@/content/pages";
 import { site } from "@/content/site";
 import { articleMetadata, ogEntries, pageMetadata, verificationMetadata } from "@/lib/meta";
-import { hiddenRoutes, publicRoutes } from "@/lib/routes";
+import { hiddenRoutes, publicRoutes, unlistedRoutes } from "@/lib/routes";
 
 // 쪽마다 제목·설명이 다르고, 숨긴 쪽은 noindex인지 확인한다.
 
@@ -45,7 +45,7 @@ describe("page titles and descriptions", () => {
 
 describe("indexing", () => {
   it("hidden pages are noindex and public pages are indexable", () => {
-    const hidden = new Set(hiddenRoutes());
+    const hidden = new Set([...hiddenRoutes(), ...unlistedRoutes()]);
     for (const key of keys) {
       const page = pages[key];
       const legal = legalDocs.find((d) => d.path === page.path);

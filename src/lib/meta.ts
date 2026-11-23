@@ -4,6 +4,7 @@ import { pages, type PageKey, type PageMeta } from "@/content/pages";
 import { site } from "@/content/site";
 import { defaultLang, isLang, isReviewLang, localeInfo, localizePath, publicLocales, type Lang } from "@/i18n/config";
 import { translator } from "@/i18n/translate";
+import { unlistedRoutes } from "@/lib/routes";
 
 // 쪽별 메타데이터(제목·설명·canonical·공유 그림)를 한 모양으로 만든다.
 // Next.js는 openGraph·robots 같은 묶음을 쪽에서 다시 정하면 통째로 바꿔 쓰므로(합쳐 주지 않는다) 여기서 전부 채운다.
@@ -96,7 +97,8 @@ export function pageMetadata(key: PageKey, options: { published?: boolean; lang?
   const t = translator(lang);
   const page: PageMeta = pages[key];
   // 검토용 언어 쪽은 검색엔진에 내보내지 않는다.
-  const index = page.index !== false && options.published !== false && !isReviewLang(lang);
+  const index =
+    page.index !== false && options.published !== false && !isReviewLang(lang) && !unlistedRoutes().includes(page.path);
   const translated = !englishOnlyPages.has(key);
   const title = t(page.title);
   const description = t(page.description);

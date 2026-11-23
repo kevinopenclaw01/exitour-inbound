@@ -10,6 +10,7 @@
 
 | 시각 | 누가 | 한 일 |
 |---|---|---|
+| 2026-11-23 밤 | Claude (Claude Code, 사장님 PC, Opus 5.5) | AI 검색 점검 후속: 테스트 결제 쪽 `/pay` noindex·사이트맵·llms.txt 제외(testMode 동안), 운영 배포. **남은 것**: 구글 서치 콘솔·Bing 웹마스터 등록(사장님) |
 | 2026-11-21 오후 | Claude (Claude Code, 사장님 PC, Opus 5.5) | 페이팔 결제 금액 서버 확인(사전 등록 `/api/payment/prepare`·결제 조회 `/api/payment/verify`), 운영 배포. **남은 것**: Vercel에 `EXITOUR_PORTONE_API_SECRET` 넣기(사장님) |
 | 2026-11-21 | Claude (Claude Code, 사장님 PC, Opus 5.5) | 페이팔 테스트 결제 화면 `/pay`(포트원 테스트 채널, USD, 9개 언어), 바닥글 링크, 카톡 알림에 결제 링크, 운영 배포. **남은 것**: 결제 금액 서버 확인(API 시크릿, 허락 뒤), 실계약 뒤 채널 키 교체 |
 | 2026-11-17 밤 | Claude (Claude Code, 사장님 PC, Opus 5.5) | PG(페이팔) 심사 준비: 바닥글·약관 사무실 유선번호, 개인정보처리방침 결제대행사 이름(PortOne·PayPal), 결제 문구(PayPal·USD) 9개 언어, 운영 배포. **남은 것**: 페이팔 신청·채널 키 → 결제창 연동 |

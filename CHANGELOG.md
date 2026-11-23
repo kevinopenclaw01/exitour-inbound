@@ -1,5 +1,12 @@
 # 변경 기록
 
+## 2026-11-23 밤 — Claude (Claude Code, 사장님 PC, Opus 5.5) — AI 검색 점검 후속: 테스트 결제 쪽 검색 제외 (사장님 "모두 진행해줘")
+
+- 아스트라 점검(`semi ochestra\웹사이트\_workspace\AI-SEARCH-AUDIT-20261123\점검결과.md`) P2: `/pay`가 「Test mode … No real money」를 보이면서 `index, follow`·사이트맵에 있었다
+- `src/lib/routes.ts`에 `unlistedRoutes()`(9개 언어로 열리지만 검색에서만 빼는 쪽). `paypalConfig.testMode`가 true인 동안 `/pay`를 사이트맵·llms.txt에서 빼고 noindex(`src/lib/meta.ts`). 실연동 채널로 바꿔 testMode를 false로 하면 저절로 다시 공개된다
+- 바닥글 링크와 결제 기능은 그대로. 시험(`tests/meta.test.ts`)과 빌드 검사(`scripts/check-structured-data.mjs`)도 같은 규칙으로
+- 검사: lint·typecheck 통과, test 142 통과, build, check:pages 245쪽 문제 없음
+
 ## 2026-11-21 오후 — Claude (Claude Code, 사장님 PC, Opus 5.5) — 페이팔 결제 금액 서버 확인 (사장님 "응, 만들어줘")
 
 - 결제 전 `POST /api/payment/prepare`: 서버가 `pricing.ts` 확정가로 금액(USD 센트)을 계산하고 결제 번호를 만들어 포트원 「결제 정보 사전 등록」(`/payments/{id}/pre-register`). 사전 등록된 번호는 그 금액으로만 결제된다 → 손님이 브라우저에서 금액을 바꾸면 포트원이 거절

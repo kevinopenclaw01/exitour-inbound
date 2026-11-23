@@ -60,6 +60,9 @@ let pageCount = 0;
 // 숨긴 쪽(주소로는 열리지만 noindex). src/lib/routes.ts의 hiddenRoutes와 같아야 한다. 이 쪽들은 영어판만 있다.
 // 약관 3종(terms·privacy·cancellation-policy)은 2026-11-17부터 값이 다 차서 공개하고 9개 언어로 낸다.
 const hidden = new Set(["guide-tour", "join-as-guide"]);
+// 9개 언어로 열려 있지만 noindex인 쪽: 테스트 결제 화면(src/lib/routes.ts의 unlistedRoutes, testMode가 true인 동안).
+const paymentTestMode = /testMode:\s*true/.test(readFileSync(new URL("../src/lib/payment.ts", import.meta.url), "utf8"));
+const unlisted = new Set(paymentTestMode ? ["pay"] : []);
 const skip = new Set(["_not-found", "_global-error", "404", "500"]);
 // 손님용 8개 언어. 한국어(ko)는 사장님 검토용이라 noindex이고 hreflang에 없다(src/i18n/config.ts의 reviewLangs).
 const langTags = { en: "en", zh: "zh-Hans", ja: "ja", es: "es", id: "id", th: "th", tl: "tl", vi: "vi" };
@@ -90,7 +93,7 @@ for (const file of htmlFiles(appDir)) {
     if (/<link[^>]*rel="alternate"[^>]*hrefLang=/i.test(html)) fail(page, "review-language page must not have hreflang links");
     continue;
   }
-  if (!hidden.has(base)) {
+  if (!hidden.has(base) && !unlisted.has(base)) {
     const alternates = [...html.matchAll(/<link[^>]*rel="alternate"[^>]*hrefLang="([^"]+)"/gi)].map((m) => m[1]);
     for (const tag of [...Object.values(langTags), "x-default"]) {
       if (!alternates.includes(tag)) fail(page, `no hreflang alternate for ${tag}`);
@@ -115,8 +118,8 @@ for (const file of htmlFiles(appDir)) {
     descriptions.set(description, page);
   }
   const noindex = /noindex/.test(robots);
-  if (hidden.has(base) && !noindex) fail(page, "hidden page must be noindex");
-  if (!hidden.has(base) && noindex) fail(page, "public page is noindex");
+  if ((hidden.has(base) || unlisted.has(base)) && !noindex) fail(page, "hidden page must be noindex");
+  if (!hidden.has(base) && !unlisted.has(base) && noindex) fail(page, "public page is noindex");
 
   // ── 초안 값이 새어 나가지 않았는지(스크립트·스타일을 뺀 본문과 JSON-LD)
   const visible = html.replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "");

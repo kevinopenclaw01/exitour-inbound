@@ -1,4 +1,5 @@
 import { airportTransfer } from "@/content/airportTransfer";
+import { paypalConfig } from "@/lib/payment";
 import { articles } from "@/content/articles";
 import { legalDocs, legalPublished } from "@/content/legal";
 import { services } from "@/content/services";
@@ -24,7 +25,8 @@ export function publicRoutes(): PublicRoute[] {
     { path: "/day-plans", title: "10-hour day plans", updated, priority: 0.8 },
     { path: "/book", title: "Book", updated: "2026-11-16", priority: 0.7 },
     { path: "/plan", title: "Plan my trip", updated, priority: 0.7 },
-    { path: "/pay", title: "Pay with PayPal", updated: "2026-11-21", priority: 0.3 },
+    // 결제 화면은 테스트 채널인 동안 검색에 내보내지 않는다(unlistedRoutes).
+    ...(paypalConfig.testMode ? [] : [{ path: "/pay", title: "Pay with PayPal", updated: "2026-11-21", priority: 0.3 }]),
     { path: "/faq", title: "FAQ", updated, priority: 0.7 },
     { path: "/about", title: "About us", updated, priority: 0.5 },
     { path: "/contact", title: "Contact us", updated: "2026-10-25", priority: 0.7 },
@@ -42,6 +44,15 @@ export function publicRoutes(): PublicRoute[] {
 /** 영어판만 있는 공개 쪽. 2026-11-17부터 약관·개인정보·환불도 9개 언어로 낸다(src/lib/meta.ts의 englishOnlyPages). */
 export function englishOnlyRoutes(): string[] {
   return [];
+}
+
+/**
+ * 9개 언어로 열려 있지만 검색·사이트맵·llms.txt에서만 빼는 쪽.
+ * 2026-11-23 AI 검색 점검: 테스트 결제 화면(「Test mode … No real money」)이 상품 쪽 대신 검색에 나오지 않게,
+ * 실연동 채널로 바꿔 paypalConfig.testMode를 false로 하면 자동으로 다시 공개된다.
+ */
+export function unlistedRoutes(): string[] {
+  return paypalConfig.testMode ? ["/pay"] : [];
 }
 
 /** 코드는 있지만 숨긴 쪽: 메뉴·바닥글·사이트맵·llms.txt에 없고 noindex다. */
