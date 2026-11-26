@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { notFound } from "next/navigation";
 
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -54,6 +55,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        {/* 방문자 집계(Vercel Web Analytics, 쿠키 없음) 2026-11-27 */}
+        <Analytics />
       </body>
     </html>
   );
