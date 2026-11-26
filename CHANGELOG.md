@@ -1,5 +1,11 @@
 # 변경 기록
 
+## 2026-11-27 — Claude (Claude Code, 사장님 PC, Opus 5.5) — 방문자 집계·구글 서치 콘솔 등록 (사장님 "둘 다 해줘")
+
+- 방문자 집계: `@vercel/analytics`(쿠키 없음)를 `src/app/[lang]/layout.tsx`에. 선택 의존성(sveltekit) 충돌로 `.npmrc`에 `legacy-peer-deps=true`. **Vercel 대시보드 Analytics 「Enable」은 아직**(Aside에서 Vercel 로그인이 GitHub 비밀번호를 요구해 멈춤 — 사장님이 누르면 됨)
+- 구글 서치 콘솔: URL 접두어 속성 `https://entour.kr/` 추가, HTML 파일 `public/google13fd4201f232aeed.html`(엑시투어와 같은 계정 파일)로 소유 확인 완료, `sitemap.xml`(208쪽) 제출 — 제출 직후 상태 「가져올 수 없음」(처음엔 흔함, 며칠 뒤 다시 볼 것). **이 파일을 지우면 소유 확인이 풀린다**
+- 검사: lint·typecheck·test 142 통과·build·check:pages 문제 없음. 운영 배포 `entour-korea-ldqdfvprc`
+
 ## 2026-11-23 밤 — Claude (Claude Code, 사장님 PC, Opus 5.5) — AI 검색 점검 후속: 테스트 결제 쪽 검색 제외 (사장님 "모두 진행해줘")
 
 - 아스트라 점검(`semi ochestra\웹사이트\_workspace\AI-SEARCH-AUDIT-20261123\점검결과.md`) P2: `/pay`가 「Test mode … No real money」를 보이면서 `index, follow`·사이트맵에 있었다
